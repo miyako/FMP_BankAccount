@@ -1,0 +1,112 @@
+# 移植ノート — chokepoints / fails / findings
+
+FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際に実際に
+踏んだ問題と、今後同じ作業をする人向けの回避策。環境は macOS、検証は
+`tool4d`（ヘッドレス）と 4D アプリ（画面）。
+
+## 1. 4D 言語の制約
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| `[1] “(”が必要です` | `Else If` / `!=` / `<>` / `continue` は 4D にない | `Else` + `If`、`#`、ループ条件で代替 |
+| `[1] “(”が必要です`（オブジェクトリテラル内） | `{errors: Last errors}` のようにコマンドを直接書いた | 先に変数へ代入する。`$e:=Last errors` → `{errors: $e}` |
+| `[-10729] Unknown member method` | 文字列に `.trim()` / `.length` を付けた | `Trim($s)` / `Length($s)`。`.length` はコレクションのみ |
+| `For each` がエンティティセレクションで動かない | 4D の `For each` はコレクション用 | `.toCollection()` するか `.all()` をコレクション化 |
+| `REDRAW` で構文エラー | この文脈では単独コマンドとして無効 | 削除（`OBJECT SET VALUE` 後に自動再描画される） |
+| 全角スペースのリテラル | `\u3000` は解釈されない | `Char(12288)` を使う |
+| `String.trim()` 等のチェーン | 4D はメソッドチェーン非対応 | 1 段ずつ代入 |
+
+## 2. フォーム JSON（.4DForm）
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| フォームがロードできない | `pages` が 1 枚、`top`/`left` 欠落、`method` のパス誤り | `pages` は 2 枚（背景＋ページ 1）。全オブジェクトに座標を与える |
+| ボタンが表示されない | `style:"custom"` + `fill` の組み合わせ | `style:"none"` のボタン＋直前に同サイズの `rectangle`（背景色）を置く |
+| ボタンの文字が見えない | `stroke`（文字色）が白、背景も白 | 背景矩形を先に置く。または文字色を濃くする |
+| 入力欄の値が空 | オブジェクトに `name` がなく `OBJECT SET VALUE` が別対象を更新 | 生成時に全オブジェクトへ `"name"` を付与。`Form` バインドも併用 |
+| リストボックスの行が見えない | 枠線・文字色が背景と同色 | リストボックスに `stroke:"#111827"` を明示 |
+| 列から文字がはみ出す | `truncateMode:"none"` + 列幅不足 | 列幅を実測して広げる。必要なら `withEllipsis` |
+| リストボックスが横にはみ出す | 列幅合計 + スクロールバー > リスト幅 | 合計をリスト幅 − 12px 以下にする |
+| 行選択が反映されない | `selectionMode` 未指定、クリック位置が行境界 | `"selectionMode":"single"` を追加。行の中心をクリックして確認 |
+
+## 3. DIALOG とウィンドウ
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| ダイアログが画面外（例: `40143, 600478`） | 4D 21.2 / macOS で `DIALOG` 単独だとウィンドウ位置が不正 | `Open form window` → `SET WINDOW RECT` → `DIALOG` → `CLOSE WINDOW` |
+| ダイアログが 600×478 で切れる | `DIALOG` の既定ウィンドウサイズ | 上記の `Open form window` でフォームサイズを指定 |
+| ウィンドウタイトルが「アプリケーション」 | 既定ウィンドウで開いている | `Open form window` を使い、必要なら `SET WINDOW TITLE` |
+| 2 つ目の 4D で「データファイルがロックされています」 | 前の 4D が `Data/data.4DD` を保持 | `kill -9 $(pgrep -f "MacOS/4D")` してから起動 |
+| スクリーンショットで別アプリが前面 | 4D が非アクティブ | `osascript -e 'tell application "4D" to activate'` |
+| Retina で OCR の座標がずれる | `screencapture` は 2x ピクセル | 画像座標は論理座標 ×2。PIL でクロップしてから OCR |
+
+## 4. ヘッドレス（tool4d）
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| `DIALOG` で停止／エラー | `tool4d` は画面なし | `DIALOG` を使うメソッドは実行しない。テストはサービス層＋`FORM LOAD` のみ |
+| `--dataless` で `ds` が Null | データファイルなし | `--data <path> --create-data` で作成 |
+| 終了コードが 1 | `QUIT 4D` 後の tool4d の仕様 | JSON レポートの `ok` を判定に使う |
+| テーブルが空 | `--skip-onstartup` でシードが走らない | テスト先頭で `SeedData.load()` を呼ぶ |
+
+## 5. 外部ファイル（xlsx / zip / xml）
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| 存在しない ZIP エントリで落ちる | `4D.ZipFile` は未存在でもオブジェクトを返す | `.exists` を確認してから `.getText()` |
+| 共有文字列が空になる | `<t/>` に `DOM Get XML element` するとエラー | `DOM EXPORT TO VAR` で文字列化してから取り出す |
+| ヘッダーが 1 列ずれる | 空セル／属性の数え方 | セル要素数と `r` 属性から列位置を決める |
+| ZIP 削除で `[651]` | フォルダ削除は空でないと失敗 | `Delete with contents` を使う |
+| xlsx が壊れる | ZIP にフォルダ自体を含めた | `ZIP Create archive($folder; $dest; ZIP Without enclosing folder)` |
+
+## 6. データモデル
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| Longint の 0 が Null になる | ORDA は 0 を未設定として返すことがある | 表示時に `Null` を `0` に正規化 |
+| 日付が 4 文字で切れる | `debitDate` を Date 型にした | 元ファイル同様 `MMDD` の Alpha 4 で保持 |
+| 金額が 32bit を超える | `amount` が Longint | 全銀は 10 桁。必要なら Real / 文字列へ変更（本サンプルは 70,000 円まで） |
+
+## 7. 受け入れテスト
+
+`Test_Acceptance` は以下を 1 回で検証する（15 項目）。
+
+1. シード件数（8 / 14 / 106 / 6）
+2. 結果コード 10 件
+3. 基本情報の内容
+4. Zengin 請求依頼の生成（1,332 文字・データ 8 行・合計 108,552 円）
+5. 全レコード 120 バイト
+6. 請求依頼のラウンドトリップ
+7. xlsx サンプル取込（8 行）
+8. 請求データ upsert（8 件更新）
+9. `createRequest`
+10. 請求依頼テキスト出力
+11. 振替結果取込（8 件反映）
+12. 集計（振替済 6 / 28,552、不能 2 / 80,000）
+13. 結果レポート xlsx 出力
+14. 結果レポート再読込（8 行）
+15. 4 フォームの `FORM LOAD`
+
+実行:
+
+```bash
+./scripts/run_tests.sh
+# => 15 passed, 0 failed
+```
+
+## 8. 画面検証
+
+- `screencapture -x` + `swift` の `CGEvent` クリックで、実際のボタン・行選択・
+  検索・フィルタ・基本情報の保存まで確認した。
+- OCR は macOS Vision を使う自作 CLI（`/tmp/ocrwork/ocr`）。Retina 画像は
+  2 倍なので、ウィンドウ座標を 2 倍してクロップする。
+- KPI カードの金額サブラベルは 12–13px と小さく、OCR では欠落しやすい。
+  ピクセル値（`PIL` の最小輝度）で描画を確認した。
+
+## 9. 今後の改善候補
+
+- `Bill.amount` を 64bit（Real）にし、全銀 10 桁の上限まで扱う。
+- 結果取込時に `ResultBatch.status` を「処理済」に更新する
+  （現在は取込時に設定済みだが、再取込の扱いを決める）。
+- 結果レポートの列幅・印刷設定を実運用に合わせて調整。
+- Windows でのフォーム描画（フォント／半角カナ）を検証。

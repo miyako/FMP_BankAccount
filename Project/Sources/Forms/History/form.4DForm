@@ -1,0 +1,256 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1040,
+	"windowMinHeight": 660,
+	"windowMaxWidth": 1040,
+	"windowMaxHeight": 660,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "履歴",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1040,
+					"height": 660,
+					"fill": "#F2F4F8",
+					"borderStyle": "none",
+					"name": "bg"
+				},
+				"card": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 24,
+					"width": 992,
+					"height": 612,
+					"fill": "#FFFFFF",
+					"borderStyle": "none",
+					"borderRadius": 12,
+					"name": "card"
+				},
+				"title": {
+					"type": "input",
+					"dataSource": "Form.title",
+					"dataSourceTypeHint": "text",
+					"left": 48,
+					"top": 40,
+					"width": 400,
+					"height": 30,
+					"fontFamily": "Hiragino Sans",
+					"fontSize": 20,
+					"stroke": "#111827",
+					"textAlign": "left",
+					"verticalAlign": "middle",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"multiline": "no",
+					"hideFocusRing": true,
+					"fontWeight": "bold",
+					"name": "title"
+				},
+				"sub": {
+					"type": "input",
+					"dataSource": "Form.sub",
+					"dataSourceTypeHint": "text",
+					"left": 48,
+					"top": 74,
+					"width": 600,
+					"height": 20,
+					"fontFamily": "Hiragino Sans",
+					"fontSize": 12,
+					"stroke": "#6B7280",
+					"textAlign": "left",
+					"verticalAlign": "middle",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"multiline": "no",
+					"hideFocusRing": true,
+					"name": "sub"
+				},
+				"historyList": {
+					"type": "listbox",
+					"left": 48,
+					"top": 108,
+					"width": 944,
+					"height": 460,
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"rowHeight": "30px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"enterable": true,
+					"borderStyle": "none",
+					"fill": "#FFFFFF",
+					"stroke": "#111827",
+					"fontSize": 12,
+					"headerHeight": 32,
+					"scrollbarHorizontal": "hidden",
+					"columns": [
+						{
+							"name": "h_batchNo",
+							"dataSource": "This.batchNo",
+							"width": 50,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_batchNo",
+								"text": "No",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "h_createdAt",
+							"dataSource": "This.createdAt",
+							"width": 170,
+							"minWidth": 170,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_createdAt",
+								"text": "作成日時",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "h_debitDate",
+							"dataSource": "This.debitDate",
+							"width": 92,
+							"minWidth": 92,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_debitDate",
+								"text": "引落日",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "h_totalCount",
+							"dataSource": "This.totalCount",
+							"width": 60,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_totalCount",
+								"text": "件数",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "h_totalAmountLabel",
+							"dataSource": "This.totalAmountLabel",
+							"width": 120,
+							"minWidth": 120,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_totalAmountLabel",
+								"text": "金額",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "h_status",
+							"dataSource": "This.status",
+							"width": 80,
+							"minWidth": 80,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_status",
+								"text": "状態",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "h_fileName",
+							"dataSource": "This.fileName",
+							"width": 300,
+							"minWidth": 300,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hh_fileName",
+								"text": "ファイル名",
+								"truncateMode": "none",
+								"fontSize": 11,
+								"fontWeight": "bold"
+							}
+						}
+					],
+					"name": "historyList"
+				},
+				"btnCloseBg": {
+					"type": "rectangle",
+					"left": 892,
+					"top": 584,
+					"width": 100,
+					"height": 32,
+					"fill": "#2563EB",
+					"borderStyle": "none",
+					"borderRadius": 7,
+					"name": "btnCloseBg"
+				},
+				"btnClose": {
+					"type": "button",
+					"style": "none",
+					"text": "閉じる",
+					"left": 892,
+					"top": 584,
+					"width": 100,
+					"height": 32,
+					"stroke": "#FFFFFF",
+					"borderStyle": "none",
+					"borderRadius": 7,
+					"fontFamily": "Hiragino Sans",
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"method": "ObjectMethods/cancel.4dm",
+					"events": [
+						"onClick"
+					],
+					"name": "btnClose"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,16 @@
+# 4D local data and caches
+Data/
+Project/DerivedData/
+Project/Sources/catalog_editor.json
+*.4DIndx
+*.4DZ
+*.journal
+*.match
+*.lock
+.DS_Store
+
+# Local user preferences
+userPreferences.*/
+
+# Build / editor noise
+*.log

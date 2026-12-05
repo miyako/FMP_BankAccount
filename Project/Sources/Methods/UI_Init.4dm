@@ -1,0 +1,28 @@
+ON ERR CALL("UI_Err")
+Form.filter:="all"
+Form.search:=""
+Form.debitDate:="0824"
+Form.status:="準備完了"
+Form.selected:=Null
+Form.selectedPos:=0
+Form.listLabel:=""
+Form.kpiCount:="0 件"
+Form.kpiAmount:="¥0"
+Form.kpiDoneCount:="0 件"
+Form.kpiDoneAmount:="¥0"
+Form.kpiFailedCount:="0 件"
+Form.kpiFailedAmount:="¥0"
+Form.kpiBlankCount:="0 件"
+Form.kpiBlankAmount:="¥0"
+Form.dCustomerNo:=""
+Form.dBank:=""
+Form.dBranch:=""
+Form.dAccountType:=""
+Form.dAccountNumber:=""
+Form.dAccountName:=""
+Form.dAmount:=""
+Form.dStatus:=""
+Form.dExported:=""
+Form.dResultAt:=""
+Form.dResult:=""
+UI_Refresh

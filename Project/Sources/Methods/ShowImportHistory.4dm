@@ -1,0 +1,1 @@
+UI_ShowHistory("result")

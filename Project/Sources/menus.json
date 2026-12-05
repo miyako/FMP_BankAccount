@@ -1,0 +1,45 @@
+{
+	"bars": [
+		{
+			"id": 1,
+			"name": "Menu Bar #1",
+			"items": [
+				{ "link": 32001 },
+				{ "link": 32002 },
+				{ "link": 32004 }
+			]
+		}
+	],
+	"menus": [
+		{
+			"link": 32001,
+			"title": ":xliff:CommonMenuFile",
+			"items": [
+				{ "title": ":xliff:CommonMenuItemQuit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+			]
+		},
+		{
+			"link": 32002,
+			"title": ":xliff:CommonMenuEdit",
+			"items": [
+				{ "title": ":xliff:CommonMenuItemUndo", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": ":xliff:CommonMenuItemCut", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
+				{ "title": ":xliff:CommonMenuItemCopy", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
+				{ "title": ":xliff:CommonMenuItemPaste", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
+				{ "title": ":xliff:CommonMenuItemSelectAll", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" }
+			]
+		},
+		{
+			"link": 32004,
+			"title": "口座振替",
+			"items": [
+				{ "title": "使い方", "action": "method", "method": "ShowHelp" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": "基本情報", "action": "method", "method": "ShowBasicInfo" },
+				{ "title": "出力履歴", "action": "method", "method": "ShowExportHistory" },
+				{ "title": "取込履歴", "action": "method", "method": "ShowImportHistory" }
+			]
+		}
+	]
+}

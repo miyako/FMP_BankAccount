@@ -90,12 +90,36 @@ $c.ok:=$newReq.ok & ($newReq.count=8) & ($newReq.amount=108552)
 $c.detail:=JSON Stringify($newReq)
 $checks.push($c)
 
+var $createdBatch : Object
+$createdBatch:=ds.RequestBatch.get($newReq.batchID)
+$c:={}
+$c.name:="request status before export"
+$c.ok:=($createdBatch.status="作成済") & ($createdBatch.fileName# "")
+$c.detail:=JSON Stringify({status: $createdBatch.status; fileName: $createdBatch.fileName})
+$checks.push($c)
+
 var $export : Object
 $export:=$svc.exportText($newReq.batchID; "/tmp/fmp_ba_acceptance_request.txt")
 $c:={}
 $c.name:="export request text"
 $c.ok:=$export.ok & (File("/tmp/fmp_ba_acceptance_request.txt").size>1200)
 $c.detail:=JSON Stringify($export)
+$checks.push($c)
+
+var $exportedBatch : Object
+$exportedBatch:=ds.RequestBatch.get($newReq.batchID)
+$c:={}
+$c.name:="request status after export"
+$c.ok:=($exportedBatch.status="出力済") & ($exportedBatch.fileName="fmp_ba_acceptance_request.txt")
+$c.detail:=JSON Stringify({status: $exportedBatch.status; fileName: $exportedBatch.fileName})
+$checks.push($c)
+
+var $bad : Object
+$bad:=$svc.applyResult("2 incomplete"; "bad.txt")
+$c:={}
+$c.name:="reject malformed result"
+$c.ok:=(Not($bad.ok)) & ($bad.error="ヘッダーレコードがありません")
+$c.detail:=JSON Stringify($bad)
 $checks.push($c)
 
 var $resText : Text

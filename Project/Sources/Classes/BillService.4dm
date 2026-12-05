@@ -173,7 +173,7 @@ Function importBills($file : 4D.File) : Object
 	End if
 
 	var $required : Collection
-	$required:=["顧客番号"; "金融機関番号"; "金融機関名"; "店舗番号"; "預金種目"; "口座番号"; "口座名義人名"; "請求金額"]
+	$required:=["顧客番号"; "金融機関番号"; "金融機関名"; "店舗番号"; "店舗名"; "預金種目"; "口座番号"; "口座名義人名"; "請求金額"]
 	For each ($h; $required)
 		If (Not($book.headers.includes($h)))
 			$out.error:="列が見つかりません: "+$h
@@ -287,7 +287,7 @@ Function createRequest($debitDate : Text) : Object
 	$batch.totalAmount:=$built.totalAmount
 	$batch.fileName:="請求依頼_"+This.stamp()+".txt"
 	$batch.textData:=$built.text
-	$batch.status:="出力済"
+	$batch.status:="作成済"
 	var $status : Object
 	$status:=$batch.save()
 	If (Not($status.success))
@@ -332,8 +332,14 @@ Function exportText($batchID : Integer; $path : Text) : Object
 	var $file : 4D.File
 	$file:=File($path)
 	$file.setText($batch.textData)
+	var $fullName : Text
+	$fullName:=$file.name+$file.extension
+	$batch.fileName:=$fullName
+	$batch.status:="出力済"
+	$batch.save()
 	$out.ok:=True
 	$out.size:=$file.size
+	$out.fileName:=$fullName
 	return $out
 
 Function exportResultReport($batchID : Integer; $path : Text) : Object
@@ -371,6 +377,14 @@ Function applyResult($text : Text; $fileName : Text) : Object
 	$zf:=cs.ZenginFormat.new()
 	var $parsed : Object
 	$parsed:=$zf.parseResult($text)
+	If ($parsed.header=Null)
+		$out.error:="ヘッダーレコードがありません"
+		return $out
+	End if
+	If ($parsed.trailer=Null)
+		$out.error:="トレーラーレコードがありません"
+		return $out
+	End if
 	If ($parsed.lines.length=0)
 		$out.error:="振替結果データがありません"
 		return $out

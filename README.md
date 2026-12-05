@@ -52,11 +52,11 @@ export the result.
 ./scripts/run_tests.sh
 ```
 
-`tool4d` をヘッドレスで起動し、`Data/` を作り直して 15 項目の受け入れテストを
+`tool4d` をヘッドレスで起動し、`Data/` を作り直して 18 項目の受け入れテストを
 実行します。結果は `/tmp/fmp_ba_acceptance.json` に出力されます。
 
 ```text
-15 passed, 0 failed
+18 passed, 0 failed
 ```
 
 テスト内容: シード件数、基本情報、Zengin 請求依頼の生成（長さ・件数・金額）、

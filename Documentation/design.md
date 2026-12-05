@@ -56,7 +56,9 @@ ResultCode (コード表)
   `stamp`, `text`, `trim`, `number`, `padLeft`, `mmdd`
 
 `createRequest()` は `ZenginFormat.buildRequest()` でテキストを作り、
-`RequestBatch` と `ConvertedLine` を保存したうえで `Bill.exportBatchID` を更新する。
+`RequestBatch`（状態 `作成済`）と `ConvertedLine` を保存したうえで
+`Bill.exportBatchID` を更新する。`exportText()` が実際にファイルを書いた時点で
+`fileName` を実ファイル名にし、状態を `出力済` に更新する。
 `applyResult()` は顧客番号で `Bill` を引き、結果コード・日時・
 `resultImported` を更新して `ResultBatch` に件数と `appliedCount` を残す。
 

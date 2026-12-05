@@ -1,0 +1,76 @@
+/* FMP_BankAccount — shared light/dark appearance.
+   The .4DForm files carry only classes; colours live here so that the
+   system appearance can switch without leaving light-only text/fills. */
+
+.page { fill: #F2F4F8; }
+.card { fill: #FFFFFF; }
+.divider { fill: #E5E7EB; }
+.primary-fill { fill: #2563EB; }
+
+.title { stroke: #111827; }
+.label { stroke: #374151; }
+.subtle { stroke: #4B5563; }
+.muted { stroke: #6B7280; }
+.faint { stroke: #9CA3AF; }
+
+.field {
+	fill: #FFFFFF;
+	stroke: #111827;
+}
+
+.code {
+	fill: #F9FAFB;
+	stroke: #111827;
+}
+
+
+.button-secondary {
+	fill: #FFFFFF;
+	stroke: #374151;
+}
+
+.list,
+listbox.list {
+	fill: #FFFFFF;
+	stroke: #111827;
+	alternateFill: automaticAlternate;
+}
+
+.list-header { stroke: #374151; }
+
+@media (prefers-color-scheme: dark) {
+	.page { fill: #0B1220; }
+	.card { fill: #111827; }
+	.divider { fill: #1F2937; }
+	.primary-fill { fill: #2563EB; }
+
+	.title { stroke: #F8FAFC; }
+	.label { stroke: #CBD5E1; }
+	.subtle { stroke: #CBD5E1; }
+	.muted { stroke: #94A3B8; }
+	.faint { stroke: #64748B; }
+
+	.field {
+		fill: #0F172A;
+		stroke: #E2E8F0;
+	}
+
+	.code {
+		fill: #020617;
+		stroke: #E2E8F0;
+	}
+
+
+	.button-secondary {
+		fill: #1F2937;
+		stroke: #E2E8F0;
+	}
+
+	.list,
+	listbox.list {
+		fill: #111827;
+		stroke: #E2E8F0;
+	}
+
+	.list-header { stroke: #CBD5E1; }
+}

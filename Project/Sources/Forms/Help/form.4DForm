@@ -27,9 +27,9 @@
 					"top": 0,
 					"width": 760,
 					"height": 640,
-					"fill": "#F2F4F8",
 					"borderStyle": "none",
-					"name": "bg"
+					"name": "bg",
+					"class": "page"
 				},
 				"card": {
 					"type": "rectangle",
@@ -37,10 +37,10 @@
 					"top": 24,
 					"width": 712,
 					"height": 592,
-					"fill": "#FFFFFF",
 					"borderStyle": "none",
 					"borderRadius": 12,
-					"name": "card"
+					"name": "card",
+					"class": "card"
 				},
 				"title": {
 					"type": "text",
@@ -51,11 +51,11 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 20,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"fontWeight": "bold",
-					"name": "title"
+					"name": "title",
+					"class": "title"
 				},
 				"body": {
 					"type": "text",
@@ -66,10 +66,10 @@
 					"height": 420,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "top",
-					"name": "body"
+					"name": "body",
+					"class": "label"
 				},
 				"btnCloseBg": {
 					"type": "rectangle",
@@ -77,14 +77,14 @@
 					"top": 560,
 					"width": 100,
 					"height": 32,
-					"fill": "#2563EB",
 					"borderStyle": "none",
 					"borderRadius": 7,
-					"name": "btnCloseBg"
+					"name": "btnCloseBg",
+					"class": "primary-fill"
 				},
 				"btnClose": {
 					"type": "button",
-					"style": "none",
+					"style": "toolbar",
 					"text": "閉じる",
 					"left": 628,
 					"top": 560,

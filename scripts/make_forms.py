@@ -293,12 +293,69 @@ def build_converted():
         "pages": [{"objects": {}}, {"objects": objs}],
     }
 
+# Appearance classes are defined in Project/Sources/styleSheets.css.
+# A colour left in the form JSON wins over CSS, so move every themed colour
+# out of the generated objects and select the matching light/dark class.
+FILL_CLASS = {
+    "#F2F4F8": "page",
+    "#FFFFFF": "card",
+    "#E5E7EB": "divider",
+    "#2563EB": "primary-fill",
+}
+STROKE_CLASS = {
+    "#111827": "title",
+    "#1F2937": "title",
+    "#374151": "label",
+    "#4B5563": "subtle",
+    "#6B7280": "muted",
+    "#9CA3AF": "faint",
+}
+
+def themed(form):
+    for page in form["pages"]:
+        for obj in page.get("objects", {}).values():
+            typ = obj.get("type")
+            if typ == "listbox":
+                obj["class"] = "list"
+                obj.pop("fill", None)
+                obj.pop("stroke", None)
+                for col in obj.get("columns", []):
+                    header = col.get("header")
+                    if header:
+                        header["class"] = "list-header"
+                        header.pop("stroke", None)
+                continue
+            if typ == "button":
+                if obj.get("stroke") == "#FFFFFF":
+                    # style "none" paints an opaque white pill over the blue
+                    # rectangle behind it; "toolbar" is the transparent
+                    # borderless style intended for text on a coloured band.
+                    obj["style"] = "toolbar"
+                    obj.pop("fill", None)
+                    obj["stroke"] = "#FFFFFF"
+                else:
+                    obj["class"] = "button-secondary"
+                    obj.pop("fill", None)
+                    obj.pop("stroke", None)
+                continue
+            if typ == "rectangle":
+                cls = FILL_CLASS.get(obj.get("fill"))
+            elif typ == "input" and obj.get("fill") in ("#FFFFFF", "#F9FAFB"):
+                cls = "field" if obj["fill"] == "#FFFFFF" else "code"
+            else:
+                cls = STROKE_CLASS.get(obj.get("stroke"))
+            if cls:
+                obj["class"] = cls
+                obj.pop("fill", None)
+                obj.pop("stroke", None)
+
 def write(name, form):
     d = os.path.join(ROOT, name)
     os.makedirs(os.path.join(d, "ObjectMethods"), exist_ok=True)
     for page in form["pages"]:
         for key, obj in page.get("objects", {}).items():
             obj.setdefault("name", key)
+    themed(form)
     with open(os.path.join(d, "form.4DForm"), "w") as f:
         json.dump(form, f, ensure_ascii=False, indent="\t")
         f.write("\n")

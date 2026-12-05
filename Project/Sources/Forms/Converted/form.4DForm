@@ -27,9 +27,9 @@
 					"top": 0,
 					"width": 1100,
 					"height": 700,
-					"fill": "#F2F4F8",
 					"borderStyle": "none",
-					"name": "bg"
+					"name": "bg",
+					"class": "page"
 				},
 				"card": {
 					"type": "rectangle",
@@ -37,10 +37,10 @@
 					"top": 24,
 					"width": 1052,
 					"height": 652,
-					"fill": "#FFFFFF",
 					"borderStyle": "none",
 					"borderRadius": 12,
-					"name": "card"
+					"name": "card",
+					"class": "card"
 				},
 				"title": {
 					"type": "input",
@@ -52,7 +52,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 20,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "none",
@@ -61,7 +60,8 @@
 					"multiline": "no",
 					"hideFocusRing": true,
 					"fontWeight": "bold",
-					"name": "title"
+					"name": "title",
+					"class": "title"
 				},
 				"sub": {
 					"type": "input",
@@ -73,7 +73,6 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#6B7280",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "none",
@@ -81,7 +80,8 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"name": "sub"
+					"name": "sub",
+					"class": "muted"
 				},
 				"body": {
 					"type": "input",
@@ -93,7 +93,6 @@
 					"height": 500,
 					"fontFamily": "Menlo",
 					"fontSize": 11,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "top",
 					"borderStyle": "solid",
@@ -101,11 +100,11 @@
 					"focusable": false,
 					"multiline": "yes",
 					"hideFocusRing": true,
-					"fill": "#F9FAFB",
 					"wordwrap": "none",
 					"scrollbarHorizontal": "automatic",
 					"scrollbarVertical": "automatic",
-					"name": "body"
+					"name": "body",
+					"class": "code"
 				},
 				"btnCloseBg": {
 					"type": "rectangle",
@@ -113,14 +112,14 @@
 					"top": 620,
 					"width": 100,
 					"height": 32,
-					"fill": "#2563EB",
 					"borderStyle": "none",
 					"borderRadius": 7,
-					"name": "btnCloseBg"
+					"name": "btnCloseBg",
+					"class": "primary-fill"
 				},
 				"btnClose": {
 					"type": "button",
-					"style": "none",
+					"style": "toolbar",
 					"text": "閉じる",
 					"left": 952,
 					"top": 620,

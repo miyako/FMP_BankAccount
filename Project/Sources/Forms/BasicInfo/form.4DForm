@@ -27,9 +27,9 @@
 					"top": 0,
 					"width": 660,
 					"height": 620,
-					"fill": "#F2F4F8",
 					"borderStyle": "none",
-					"name": "bg"
+					"name": "bg",
+					"class": "page"
 				},
 				"card": {
 					"type": "rectangle",
@@ -37,10 +37,10 @@
 					"top": 24,
 					"width": 612,
 					"height": 572,
-					"fill": "#FFFFFF",
 					"borderStyle": "none",
 					"borderRadius": 12,
-					"name": "card"
+					"name": "card",
+					"class": "card"
 				},
 				"title": {
 					"type": "text",
@@ -51,11 +51,11 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 20,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"fontWeight": "bold",
-					"name": "title"
+					"name": "title",
+					"class": "title"
 				},
 				"sub": {
 					"type": "text",
@@ -66,10 +66,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#6B7280",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "sub"
+					"name": "sub",
+					"class": "muted"
 				},
 				"lbl_kindCode": {
 					"type": "text",
@@ -80,10 +80,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_kindCode"
+					"name": "lbl_kindCode",
+					"class": "label"
 				},
 				"fld_kindCode": {
 					"type": "input",
@@ -95,7 +95,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -103,9 +102,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_kindCode"
+					"name": "fld_kindCode",
+					"class": "field"
 				},
 				"lbl_codeType": {
 					"type": "text",
@@ -116,10 +115,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_codeType"
+					"name": "lbl_codeType",
+					"class": "label"
 				},
 				"fld_codeType": {
 					"type": "input",
@@ -131,7 +130,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -139,9 +137,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_codeType"
+					"name": "fld_codeType",
+					"class": "field"
 				},
 				"lbl_consignorCode": {
 					"type": "text",
@@ -152,10 +150,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_consignorCode"
+					"name": "lbl_consignorCode",
+					"class": "label"
 				},
 				"fld_consignorCode": {
 					"type": "input",
@@ -167,7 +165,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -175,9 +172,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_consignorCode"
+					"name": "fld_consignorCode",
+					"class": "field"
 				},
 				"lbl_consignorName": {
 					"type": "text",
@@ -188,10 +185,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_consignorName"
+					"name": "lbl_consignorName",
+					"class": "label"
 				},
 				"fld_consignorName": {
 					"type": "input",
@@ -203,7 +200,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -211,9 +207,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_consignorName"
+					"name": "fld_consignorName",
+					"class": "field"
 				},
 				"lbl_bankCode": {
 					"type": "text",
@@ -224,10 +220,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_bankCode"
+					"name": "lbl_bankCode",
+					"class": "label"
 				},
 				"fld_bankCode": {
 					"type": "input",
@@ -239,7 +235,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -247,9 +242,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_bankCode"
+					"name": "fld_bankCode",
+					"class": "field"
 				},
 				"lbl_bankName": {
 					"type": "text",
@@ -260,10 +255,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_bankName"
+					"name": "lbl_bankName",
+					"class": "label"
 				},
 				"fld_bankName": {
 					"type": "input",
@@ -275,7 +270,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -283,9 +277,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_bankName"
+					"name": "fld_bankName",
+					"class": "field"
 				},
 				"lbl_branchCode": {
 					"type": "text",
@@ -296,10 +290,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_branchCode"
+					"name": "lbl_branchCode",
+					"class": "label"
 				},
 				"fld_branchCode": {
 					"type": "input",
@@ -311,7 +305,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -319,9 +312,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_branchCode"
+					"name": "fld_branchCode",
+					"class": "field"
 				},
 				"lbl_branchName": {
 					"type": "text",
@@ -332,10 +325,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_branchName"
+					"name": "lbl_branchName",
+					"class": "label"
 				},
 				"fld_branchName": {
 					"type": "input",
@@ -347,7 +340,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -355,9 +347,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_branchName"
+					"name": "fld_branchName",
+					"class": "field"
 				},
 				"lbl_accountType": {
 					"type": "text",
@@ -368,10 +360,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_accountType"
+					"name": "lbl_accountType",
+					"class": "label"
 				},
 				"fld_accountType": {
 					"type": "input",
@@ -383,7 +375,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -391,9 +382,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_accountType"
+					"name": "fld_accountType",
+					"class": "field"
 				},
 				"lbl_accountNumber": {
 					"type": "text",
@@ -404,10 +395,10 @@
 					"height": 20,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 12,
-					"stroke": "#374151",
 					"textAlign": "left",
 					"verticalAlign": "middle",
-					"name": "lbl_accountNumber"
+					"name": "lbl_accountNumber",
+					"class": "label"
 				},
 				"fld_accountNumber": {
 					"type": "input",
@@ -419,7 +410,6 @@
 					"height": 30,
 					"fontFamily": "Hiragino Sans",
 					"fontSize": 13,
-					"stroke": "#111827",
 					"textAlign": "left",
 					"verticalAlign": "middle",
 					"borderStyle": "solid",
@@ -427,9 +417,9 @@
 					"focusable": false,
 					"multiline": "no",
 					"hideFocusRing": true,
-					"fill": "#FFFFFF",
 					"borderRadius": 5,
-					"name": "fld_accountNumber"
+					"name": "fld_accountNumber",
+					"class": "field"
 				},
 				"btnSaveBg": {
 					"type": "rectangle",
@@ -437,14 +427,14 @@
 					"top": 560,
 					"width": 100,
 					"height": 32,
-					"fill": "#2563EB",
 					"borderStyle": "none",
 					"borderRadius": 7,
-					"name": "btnSaveBg"
+					"name": "btnSaveBg",
+					"class": "primary-fill"
 				},
 				"btnSave": {
 					"type": "button",
-					"style": "none",
+					"style": "toolbar",
 					"text": "保存",
 					"left": 406,
 					"top": 560,
@@ -471,8 +461,6 @@
 					"top": 560,
 					"width": 100,
 					"height": 32,
-					"fill": "#FFFFFF",
-					"stroke": "#374151",
 					"borderStyle": "solid",
 					"borderRadius": 7,
 					"fontFamily": "Hiragino Sans",
@@ -483,7 +471,8 @@
 					"events": [
 						"onClick"
 					],
-					"name": "btnCancel"
+					"name": "btnCancel",
+					"class": "button-secondary"
 				}
 			}
 		}

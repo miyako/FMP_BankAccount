@@ -119,6 +119,19 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 - KPI カードの金額サブラベルは 12–13px と小さく、OCR では欠落しやすい。
   ピクセル値（`PIL` の最小輝度）で描画を確認した。
 
+### ライト／ダークテーマ
+
+- フォーム JSON に `fill` / `stroke` を直書きしない。配色は
+  `Project/Sources/styleSheets.css` のクラス（`page` / `card` / `field` /
+  `list` / `title` など）に集約し、各オブジェクトには `"class"` だけを持たせる。
+- ダーク配色は `@media (prefers-color-scheme: dark)` で上書きする。
+- 4D 21.2 の `style: "none"` ボタンは、背景の矩形が青でも**白いピル**を描いて
+  覆い隠す。色付き帯の上のボタンは `style: "toolbar"`（背景透明）にする。
+  このとき `stroke` を白にしておくと、青地に白ラベルが載る。
+- 実機確認はライト／ダークそれぞれで 4D を起動し直す（起動中に外観を変えても
+  CSS は再評価されない）。`screencapture` のピクセル分布で、ページ背景に
+  白（`#FFFFFF`）が残っていないことを確認する。
+
 ## 10. 今後の改善候補
 
 - `Bill.amount` を 64bit（Real）にし、全銀 10 桁の上限まで扱う。

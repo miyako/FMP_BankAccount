@@ -1,7 +1,7 @@
-// Zengin data is ASCII plus half-width katakana, so a Shift-JIS record is
-// exactly 120 bytes. UTF-8 records are longer and contain 0xE0-0xEF bytes.
-#DECLARE($blob : Blob) -> $isShiftJIS : Boolean
-$isShiftJIS:=False
+// Zengin data is ASCII plus half-width katakana, so a Windows-31J (CP932)
+// record is exactly 120 bytes. UTF-8 records are longer and contain 0xE0-0xEF.
+#DECLARE($blob : Blob) -> $isWindows31J : Boolean
+$isWindows31J:=False
 var $n : Integer
 $n:=Blob size($blob)
 If ($n=0)
@@ -36,4 +36,4 @@ If ($firstLength=121)
 		$firstLength:=120
 	End if
 End if
-$isShiftJIS:=($firstLength=120)
+$isWindows31J:=($firstLength=120)

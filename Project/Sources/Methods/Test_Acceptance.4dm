@@ -117,7 +117,7 @@ $checks.push($c)
 var $decoded : Text
 $decoded:=$svc.readResultText(File("/tmp/fmp_ba_acceptance_request.txt"))
 $c:={}
-$c.name:="shift-jis export readback"
+$c.name:="Windows-31J export readback"
 $c.ok:=(Position("ﾊﾝｶｸ"; $decoded; 1)>0) & (Length($decoded)=1332)
 $c.detail:="len="+String(Length($decoded))+" header="+Substring($decoded; 1; 20)
 $checks.push($c)

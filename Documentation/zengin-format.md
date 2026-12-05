@@ -64,19 +64,21 @@
 
 ## 文字コード
 
-全銀ファイルは **Shift-JIS（CP932）** で、半角カナを 1 バイトで表す。
-4D の内部文字列は Unicode なので、`File.setText()`（UTF-8）で書き出すと
-1 レコードが 120 バイトにならない。本ポートは `Zengin_Encode()` で
-`TEXT TO BLOB(..., Windows text format)` を使って CP932 に変換し、
-`Zengin_Decode()` で取り込む。変換データ画面は Unicode のまま表示する。
+全銀ファイルは **Windows-31J（CP932）** で、半角カナを 1 バイトで表す。
+4D の内部文字列は Unicode なので、`File.setText()` の既定（UTF-8）で
+書き出すと 1 レコードが 120 バイトにならない。本ポートは
+`Zengin_Sanitize()` で ASCII／半角カナに正規化したうえで
+`File.setText($text; "Windows-31J"; 0)` を使う。ブレークモード `0` は
+BOM を付けず CRLF を保持するため、1,332 バイトのまま出力できる。
+取込は `File.getText("Windows-31J"; 0)` で行う。
 
-取込は UTF-8 と Shift-JIS を自動判定する。先頭レコードの改行位置が
-120 バイト（CRLF は 121）なら Shift-JIS、それ以外は UTF-8 として読む。
+取込は UTF-8 と Windows-31J を自動判定する。先頭レコードの改行位置が
+120 バイト（CRLF は 121）なら Windows-31J、それ以外は UTF-8 として読む。
 UTF-8 の BOM は `ZenginFormat.normalize()` が除去する。
 
 ## 実装上の注意
 
-- 文字列長は 4D の `Length()`。半角カナ・ASCII のみなので、Shift-JIS に
+- 文字列長は 4D の `Length()`。半角カナ・ASCII のみなので、Windows-31J に
   変換した後は文字数＝バイト数になる。
 - 金額は `String()` で前ゼロなし、右スペース詰め。トレーラーは 12 桁。
 - 全角カナが入力された場合は `ZenginFormat.toHalfWidth()` で半角へ変換してから

@@ -59,8 +59,9 @@ ResultCode (コード表)
 `RequestBatch`（状態 `作成済`）と `ConvertedLine` を保存したうえで
 `Bill.exportBatchID` を更新する。`exportText()` が実際にファイルを書いた時点で
 `fileName` を実ファイル名にし、状態を `出力済` に更新する。
-ファイルは `Zengin_Encode()` で Shift-JIS（CP932）に変換して書き出すため、
-120 バイト／レコードが保たれる（`File.setText()` の UTF-8 では崩れる）。
+ファイルは `Zengin_Sanitize()` で ASCII／半角カナに正規化し、
+`File.setText(..., "Windows-31J"; 0)` で書き出すため、120 バイト／レコードが
+保たれる（既定の UTF-8 では半角カナが 3 バイトになり崩れる）。
 `applyResult()` は顧客番号で `Bill` を引き、結果コード・日時・
 `resultImported` を更新して `ResultBatch` に件数と `appliedCount` を残す。
 

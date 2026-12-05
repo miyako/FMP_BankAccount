@@ -63,12 +63,18 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 
 | 症状 | 原因 | 回避策 |
 | --- | --- | --- |
-| 出力が 1,332 バイトにならない（例: 1,696） | `File.setText()` は UTF-8。半角カナが 3 バイトになる | `TEXT TO BLOB($text; $blob; Windows text format)` で CP932 に変換し `.setContent()` |
-| CP932 の末尾に NUL が付く | `TEXT TO BLOB` が終端 NUL を追加する | 最終バイトが 0 なら `DELETE FROM BLOB` で 1 バイト削除 |
-| `BLOB to text($blob; Windows text format)` が `[59]` | この文脈では定数が数値として解決されない | `$fmt:=3` を渡す（3 = Windows / CP932） |
+| 出力が 1,332 バイトにならない（例: 1,696） | `File.setText()` の既定は UTF-8。半角カナが 3 バイトになる | `File.setText($text; "Windows-31J"; 0)` を使う（BOM なし） |
+| CP932 の末尾に NUL が付く／CRLF が LF になる | `TEXT TO BLOB` の終端 NUL、`File.setText` の既定改行モード | `File.setText(..., "Windows-31J"; 0)`。ブレークモード `0` は CRLF を保持する |
+| `BLOB to text(...; Windows text format)` が `[59]` | この文脈では定数が数値として解決されない | 文字列 API に統一する。Blob が必要なら `$fmt:=3` |
 | `Character code($text; $i)` が `[58]` | `Character code` は 1 引数のみ | `Character code(Substring($text; $i; 1))` |
-| クラスの Blob 引数／戻り値で `[59]`・`[15]` | 4D 21.2 のクラス関数で Blob 型が不安定 | エンコード／デコードはプロジェクトメソッド（`Zengin_Encode` 等）に置く |
-| Shift-JIS の結果ファイルが文字化け | `File.getText()` は UTF-8 前提 | 先頭レコードの改行位置が 120 バイトなら Shift-JIS と判定してデコード |
+| クラスの Blob 引数／戻り値で `[59]`・`[15]` | 4D 21.2 のクラス関数で Blob 型が不安定 | エンコード／デコードはプロジェクトメソッドに置く |
+| CP932 の結果ファイルが文字化け | `File.getText()` の既定は UTF-8 | 先頭レコードの改行位置が 120 バイトなら Windows-31J と判定し、`getText("Windows-31J"; 0)` で読む |
+
+4D は Shift_JIS ではなく **Windows-31J（CP932）** を推奨名として扱う。
+`File.setText()` は BOM を付けず、ICU の charset 名を受け付ける。
+生成側は `Zengin_Sanitize()` で ASCII と半角カナだけに正規化してから
+`setText(..., "Windows-31J"; 0)`、取込側は `Zengin_IsWindows31J()` で
+判定して `getText("Windows-31J"; 0)` を使う。
 
 ## 7. データモデル
 
@@ -92,9 +98,9 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 8. 請求データ upsert（8 件更新）
 9. `createRequest`
 10. 出力前のバッチ状態（`作成済`）
-11. 請求依頼テキスト出力（Shift-JIS・1,332 バイト）
+11. 請求依頼テキスト出力（Windows-31J・1,332 バイト）
 12. 出力後のバッチ状態（`出力済`・実ファイル名）
-13. Shift-JIS 出力の読み戻し
+13. Windows-31J 出力の読み戻し
 14. 不完全な振替結果の拒否
 15. UTF-8 結果ファイルの読み戻し
 16. 振替結果取込（8 件反映）
@@ -118,6 +124,23 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
   2 倍なので、ウィンドウ座標を 2 倍してクロップする。
 - KPI カードの金額サブラベルは 12–13px と小さく、OCR では欠落しやすい。
   ピクセル値（`PIL` の最小輝度）で描画を確認した。
+
+### ウィンドウとモーダル
+
+- `Open form window(..., Plain form window)` を使い、`SET WINDOW RECT` で
+  毎回サイズを決める。`Open form window` の `*` は「位置とサイズを記憶する」
+  意味なので使わない（記憶された古い矩形が作業領域外に残ることがある）。
+- `DIALOG(form; data; *)` の `*` は「同じプロセスで実行」の意味。これで
+  メインのイベントサイクルと子ダイアログが同じプロセスに揃う。
+- モーダルは 1 枚だけにする。履歴の「変換データ」は別フォームを重ねず、
+  同じ履歴フォーム内で listbox とプレビューを切り替える。これにより
+  「モーダルの背後に別のモーダルが開く」経路をなくした。
+- フォームは幅固定・高さ可変。メイン `1360×720`（最小 680）、履歴
+  `960×600`（最小 420）、変換データ `920×560`（最小 420）。基本情報は
+  `880×430`、使い方は `760×580` の固定。listbox は `sizingY: "grow"`、
+  フッターやボタンは `sizingY: "move"` で高さに追従する。
+- 起動時のメインは `(76,70)`、内容 `1360×720`。タイトルバーを含めても
+  1,512×982 の作業領域に収まる。
 
 ### ライト／ダークテーマ
 

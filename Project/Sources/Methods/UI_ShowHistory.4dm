@@ -1,34 +1,18 @@
 #DECLARE($kind : Text)
+var $title : Text
+var $rows : Collection
 var $svc : Object
 $svc:=cs.BillService.new()
-var $rows : Collection
-var $title : Text
 If ($kind="request")
+	$title:="出力履歴"
 	$rows:=$svc.requestHistory()
-	$title:="請求依頼 出力履歴"
-Else 
+Else
+	$title:="取込履歴"
 	$rows:=$svc.resultHistory()
-	$title:="振替結果 取込履歴"
 End if
-var $i : Integer
-$i:=0
-For each ($r; $rows)
-	$i:=$i+1
-	If ($r.batchNo=Null)
-		$r.batchNo:=String($r.ID)
-	End if
-	If ($r.createdAt=Null)
-		$r.createdAt:=$r.importedAt
-	End if
-	If ($r.importedAt=Null)
-		$r.importedAt:=$r.createdAt
-	End if
-	If ($r.totalAmount#Null)
-		$r.totalAmountLabel:="¥"+Form_Amount($r.totalAmount)
-	End if
-End for each
-Open form window("History"; Plain form window; *)
-SET WINDOW RECT(260; 150; 1300; 810)
-SET WINDOW TITLE($title)
-DIALOG("History"; {kind: $kind; title: $title; sub: String($rows.length)+" 件"; rows: $rows})
+var $sub : Text
+$sub:=String($rows.length)+" 件"
+Open form window("History"; Plain form window)
+SET WINDOW RECT(276; 180; 1236; 780)
+DIALOG("History"; {kind: $kind; title: $title; sub: $sub; rows: $rows; preview: False; previewText: ""; previewSub: ""; selected: Null; selectedPos: 0}; *)
 CLOSE WINDOW

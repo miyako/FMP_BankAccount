@@ -16,8 +16,8 @@ var $svc : Object
 $svc:=cs.BillService.new()
 var $sub : Text
 $sub:="#"+String($batch.batchNo)+"　引落日 "+$svc.debitLabel($batch.debitDate)+"　"+String($batch.totalCount)+" 件　¥"+Form_Amount($batch.totalAmount)
-Open form window("Converted"; Plain form window; *)
-SET WINDOW RECT(240; 90; 1340; 790)
+Open form window("Converted"; Plain form window)
+SET WINDOW RECT(296; 190; 1216; 750)
 SET WINDOW TITLE("変換データ")
-DIALOG("Converted"; {title: "変換データ"; sub: $sub; data: $text})
+DIALOG("Converted"; {title: "変換データ"; sub: $sub; data: $text}; *)
 CLOSE WINDOW

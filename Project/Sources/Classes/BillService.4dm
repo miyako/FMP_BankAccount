@@ -331,9 +331,9 @@ Function exportText($batchID : Integer; $path : Text) : Object
 	End if
 	var $file : 4D.File
 	$file:=File($path)
-	var $blob : Blob
-	$blob:=Zengin_Encode($batch.textData)
-	$file.setContent($blob)
+	// File.setText accepts an ICU charset name and writes no BOM. Break mode 0
+	// preserves CRLF, so every Zengin record stays exactly 120 bytes.
+	$file.setText(Zengin_Sanitize($batch.textData); "Windows-31J"; 0)
 	var $fullName : Text
 	$fullName:=$file.name+$file.extension
 	$batch.fileName:=$fullName

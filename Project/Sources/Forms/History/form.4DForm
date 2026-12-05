@@ -102,6 +102,7 @@
 					"fontSize": 12,
 					"headerHeight": 32,
 					"scrollbarHorizontal": "hidden",
+					"currentItemSource": "Form.selected",
 					"columns": [
 						{
 							"name": "h_batchNo",
@@ -217,6 +218,28 @@
 						}
 					],
 					"name": "historyList"
+				},
+				"btnConverted": {
+					"type": "button",
+					"style": "flat",
+					"text": "変換データ",
+					"left": 760,
+					"top": 584,
+					"width": 120,
+					"height": 32,
+					"fill": "#FFFFFF",
+					"stroke": "#374151",
+					"borderStyle": "solid",
+					"borderRadius": 7,
+					"fontFamily": "Hiragino Sans",
+					"fontSize": 13,
+					"fontWeight": "normal",
+					"textAlign": "center",
+					"method": "ObjectMethods/converted.4dm",
+					"events": [
+						"onClick"
+					],
+					"name": "btnConverted"
 				},
 				"btnCloseBg": {
 					"type": "rectangle",

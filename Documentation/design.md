@@ -92,11 +92,14 @@ ResultCode (コード表)
 | `BasicInfo` | 660×620 | 委託者・金融機関の入力、保存／キャンセル |
 | `History` | 1040×660 | 出力／取込履歴の 7 列リストボックス |
 | `Help` | 760×640 | 操作手順 |
+| `Converted` | 1100×700 | 出力済み請求依頼の固定長レコードプレビュー |
 
 `Main` のリストボックスは `Form.bills` をデータソースにし、
 `currentItemSource` で `Form.selected` を受け取る。選択変更で
 `UI_ShowDetail` が詳細ペインを更新する。KPI と件数ラベルは
-`UI_Refresh` が `BillService.stats()` から組み立てる。
+`UI_Refresh` が `BillService.stats()` から組み立てる。`History` で行を選び
+「変換データ」を押すと `UI_ShowConverted` が `Converted` を開き、
+`RequestBatch.textData` を CR 改行に正規化して等幅フォントで表示する。
 
 `DIALOG` を開く前には必ず `Open form window` + `SET WINDOW RECT` を行い、
 ウィンドウが画面外に出ないようにしている（4D 21.2 / macOS の対策）。

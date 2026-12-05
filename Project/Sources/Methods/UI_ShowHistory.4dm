@@ -20,6 +20,9 @@ For each ($r; $rows)
 	If ($r.createdAt=Null)
 		$r.createdAt:=$r.importedAt
 	End if
+	If ($r.importedAt=Null)
+		$r.importedAt:=$r.createdAt
+	End if
 	If ($r.totalAmount#Null)
 		$r.totalAmountLabel:="¥"+Form_Amount($r.totalAmount)
 	End if

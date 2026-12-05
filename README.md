@@ -18,6 +18,7 @@ export the result.
 | 振替結果レポート | 結果を Excel に出力（御利用明細風の一覧） |
 | 基本情報 | 委託者コード・委託者名・取引金融機関／支店・口座を編集 |
 | 履歴 | 請求依頼の出力履歴、振替結果の取込履歴 |
+| 変換データ | 出力履歴から 120 バイト固定長レコードをプレビュー |
 | 一覧 | 全件／未請求／結果待ち／振替不能／振替済の絞り込みと検索、詳細ペイン |
 | 使い方 | アプリ内ヘルプ |
 
@@ -26,6 +27,8 @@ export the result.
 | 基本情報 | 履歴 |
 | --- | --- |
 | ![基本情報](Documentation/images/basic-info.png) | ![履歴](Documentation/images/history.png) |
+
+![変換データ](Documentation/images/converted.png)
 
 ## 必要環境
 
@@ -78,7 +81,7 @@ Project/
       XlsxReader.4dm           xlsx リーダ（ZIP + XML、外部プラグイン不要）
       XlsxWriter.4dm           xlsx ライタ
       SeedData.4dm             デモデータ投入
-    Forms/                     Main / BasicInfo / Help / History
+    Forms/                     Main / BasicInfo / Help / History / Converted
     Methods/                   UI_*（画面制御）、Start、Test_Acceptance ほか
 Resources/
   samples/                     取込サンプル（請求データ xlsx、振替結果 txt）

@@ -158,7 +158,7 @@ $checks.push($c)
 
 var $formsOk : Boolean
 $formsOk:=True
-For each ($formName; ["Main"; "BasicInfo"; "Help"; "History"])
+For each ($formName; ["Main"; "BasicInfo"; "Help"; "History"; "Converted"])
 	Try 
 		FORM LOAD($formName; *)
 	Catch 
@@ -168,7 +168,7 @@ End for each
 $c:={}
 $c.name:="forms load"
 $c.ok:=$formsOk
-$c.detail:="Main, BasicInfo, Help, History"
+$c.detail:="Main, BasicInfo, Help, History, Converted"
 $checks.push($c)
 
 var $passed : Integer

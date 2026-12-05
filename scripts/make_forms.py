@@ -211,6 +211,7 @@ def build_help():
             "3. 引落日 (MMDD) を確認し「請求依頼作成」を押すと、Zengin 固定長の請求依頼データを作成します。\n\n"
             "4. 金融機関から返却された振替結果 (固定長テキスト) を「結果取込」で取り込みます。\n\n"
             "5. 一覧の「振込結果」列で振替済 / 振替不能を確認できます。\n\n"
+            "出力履歴の「変換データ」で、作成した 120 バイト固定長レコードを確認できます。\n\n"
             "一覧のフィルタと検索で対象を絞り込めます。行を選択すると右側に詳細が表示されます。")
     objs["body"] = text("body", body, 48, 92, 656, 420, 13, "#374151", valign="top")
     objs["btnCloseBg"] = rect("btnCloseBg", 628, 560, 100, 32, "#2563EB", 7)
@@ -249,8 +250,10 @@ def build_history():
         "rowHeight": "30px", "verticalAlign": "middle", "resizingMode": "legacy", "selectionMode": "single", "enterable": True,
         "borderStyle": "none", "fill": "#FFFFFF", "stroke": "#111827", "fontSize": 12,
         "headerHeight": 32, "scrollbarHorizontal": "hidden",
+        "currentItemSource": "Form.selected",
         "columns": columns,
     }
+    objs["btnConverted"] = button("btnConverted", "変換データ", 760, 584, 120, 32, method="ObjectMethods/converted.4dm")
     objs["btnCloseBg"] = rect("btnCloseBg", 892, 584, 100, 32, "#2563EB", 7)
     objs["btnClose"] = button("btnClose", "閉じる", 892, 584, 100, 32, primary=True, method="ObjectMethods/cancel.4dm")
     return {
@@ -259,6 +262,31 @@ def build_history():
         "windowMinWidth": 1040, "windowMinHeight": 660,
         "windowMaxWidth": 1040, "windowMaxHeight": 660,
         "events": ["onLoad"], "windowTitle": "履歴",
+        "destination": "detailScreen", "method": "method.4dm",
+        "pages": [{"objects": {}}, {"objects": objs}],
+    }
+
+def build_converted():
+    objs = {}
+    objs["bg"] = rect("bg", 0, 0, 1100, 700, "#F2F4F8")
+    objs["card"] = rect("card", 24, 24, 1052, 652, "#FFFFFF", 12)
+    objs["title"] = input_("title", "Form.title", 48, 40, 400, 30, 20, "#111827", True)
+    objs["sub"] = input_("sub", "Form.sub", 48, 74, 900, 20, 12, "#6B7280")
+    objs["body"] = input_("body", "Form.data", 48, 108, 1004, 500, 11, "#111827",
+                          align="left", border="solid", fill="#F9FAFB", multiline="yes")
+    objs["body"]["fontFamily"] = "Menlo"
+    objs["body"]["verticalAlign"] = "top"
+    objs["body"]["wordwrap"] = "none"
+    objs["body"]["scrollbarHorizontal"] = "automatic"
+    objs["body"]["scrollbarVertical"] = "automatic"
+    objs["btnCloseBg"] = rect("btnCloseBg", 952, 620, 100, 32, "#2563EB", 7)
+    objs["btnClose"] = button("btnClose", "閉じる", 952, 620, 100, 32, primary=True, method="ObjectMethods/cancel.4dm")
+    return {
+        "$4d": {"version": "1", "kind": "form"},
+        "windowSizingX": "fixed", "windowSizingY": "fixed",
+        "windowMinWidth": 1100, "windowMinHeight": 700,
+        "windowMaxWidth": 1100, "windowMaxHeight": 700,
+        "events": ["onLoad"], "windowTitle": "変換データ",
         "destination": "detailScreen", "method": "method.4dm",
         "pages": [{"objects": {}}, {"objects": objs}],
     }
@@ -278,3 +306,4 @@ if __name__ == "__main__":
     write("BasicInfo", build_basic())
     write("Help", build_help())
     write("History", build_history())
+    write("Converted", build_converted())

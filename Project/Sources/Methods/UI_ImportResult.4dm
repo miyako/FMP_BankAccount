@@ -6,7 +6,7 @@ If (OK=1)
 	var $svc : Object
 	$svc:=cs.BillService.new()
 	var $r : Object
-	$r:=$svc.applyResult($file.getText(); $file.name)
+	$r:=$svc.applyResult($svc.readResultText($file); $file.name)
 	If ($r.ok)
 		Form.status:="振替結果を取り込みました: "+String($r.applied)+" 件適用 / 未照合 "+String($r.unknown)+" 件"
 		UI_Refresh

@@ -102,7 +102,7 @@ var $export : Object
 $export:=$svc.exportText($newReq.batchID; "/tmp/fmp_ba_acceptance_request.txt")
 $c:={}
 $c.name:="export request text"
-$c.ok:=$export.ok & (File("/tmp/fmp_ba_acceptance_request.txt").size>1200)
+$c.ok:=$export.ok & ($export.size=1332) & (File("/tmp/fmp_ba_acceptance_request.txt").size=1332)
 $c.detail:=JSON Stringify($export)
 $checks.push($c)
 
@@ -114,6 +114,14 @@ $c.ok:=($exportedBatch.status="出力済") & ($exportedBatch.fileName="fmp_ba_ac
 $c.detail:=JSON Stringify({status: $exportedBatch.status; fileName: $exportedBatch.fileName})
 $checks.push($c)
 
+var $decoded : Text
+$decoded:=$svc.readResultText(File("/tmp/fmp_ba_acceptance_request.txt"))
+$c:={}
+$c.name:="shift-jis export readback"
+$c.ok:=(Position("ﾊﾝｶｸ"; $decoded; 1)>0) & (Length($decoded)=1332)
+$c.detail:="len="+String(Length($decoded))+" header="+Substring($decoded; 1; 20)
+$checks.push($c)
+
 var $bad : Object
 $bad:=$svc.applyResult("2 incomplete"; "bad.txt")
 $c:={}
@@ -122,8 +130,16 @@ $c.ok:=(Not($bad.ok)) & ($bad.error="ヘッダーレコードがありません"
 $c.detail:=JSON Stringify($bad)
 $checks.push($c)
 
+var $resFile : 4D.File
+$resFile:=File("/RESOURCES/samples/振替結果_Sample.txt")
 var $resText : Text
-$resText:=File("/RESOURCES/samples/振替結果_Sample.txt").getText()
+$resText:=Zengin_ReadText($resFile)
+$c:={}
+$c.name:="utf-8 result readback"
+$c.ok:=($resText=$resFile.getText())
+$c.detail:="len="+String(Length($resText))
+$checks.push($c)
+
 var $applied : Object
 $applied:=$svc.applyResult($resText; "振替結果_Sample.txt")
 $c:={}

@@ -59,7 +59,18 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 | ZIP 削除で `[651]` | フォルダ削除は空でないと失敗 | `Delete with contents` を使う |
 | xlsx が壊れる | ZIP にフォルダ自体を含めた | `ZIP Create archive($folder; $dest; ZIP Without enclosing folder)` |
 
-## 6. データモデル
+## 6. 文字コード（全銀固定長）
+
+| 症状 | 原因 | 回避策 |
+| --- | --- | --- |
+| 出力が 1,332 バイトにならない（例: 1,696） | `File.setText()` は UTF-8。半角カナが 3 バイトになる | `TEXT TO BLOB($text; $blob; Windows text format)` で CP932 に変換し `.setContent()` |
+| CP932 の末尾に NUL が付く | `TEXT TO BLOB` が終端 NUL を追加する | 最終バイトが 0 なら `DELETE FROM BLOB` で 1 バイト削除 |
+| `BLOB to text($blob; Windows text format)` が `[59]` | この文脈では定数が数値として解決されない | `$fmt:=3` を渡す（3 = Windows / CP932） |
+| `Character code($text; $i)` が `[58]` | `Character code` は 1 引数のみ | `Character code(Substring($text; $i; 1))` |
+| クラスの Blob 引数／戻り値で `[59]`・`[15]` | 4D 21.2 のクラス関数で Blob 型が不安定 | エンコード／デコードはプロジェクトメソッド（`Zengin_Encode` 等）に置く |
+| Shift-JIS の結果ファイルが文字化け | `File.getText()` は UTF-8 前提 | 先頭レコードの改行位置が 120 バイトなら Shift-JIS と判定してデコード |
+
+## 7. データモデル
 
 | 症状 | 原因 | 回避策 |
 | --- | --- | --- |
@@ -67,9 +78,9 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 | 日付が 4 文字で切れる | `debitDate` を Date 型にした | 元ファイル同様 `MMDD` の Alpha 4 で保持 |
 | 金額が 32bit を超える | `amount` が Longint | 全銀は 10 桁。必要なら Real / 文字列へ変更（本サンプルは 70,000 円まで） |
 
-## 7. 受け入れテスト
+## 8. 受け入れテスト
 
-`Test_Acceptance` は以下を 1 回で検証する（18 項目）。
+`Test_Acceptance` は以下を 1 回で検証する（20 項目）。
 
 1. シード件数（8 / 14 / 106 / 6）
 2. 結果コード 10 件
@@ -81,23 +92,24 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 8. 請求データ upsert（8 件更新）
 9. `createRequest`
 10. 出力前のバッチ状態（`作成済`）
-11. 請求依頼テキスト出力
+11. 請求依頼テキスト出力（Shift-JIS・1,332 バイト）
 12. 出力後のバッチ状態（`出力済`・実ファイル名）
-13. 不完全な振替結果の拒否
-14. 振替結果取込（8 件反映）
-15. 集計（振替済 6 / 28,552、不能 2 / 80,000）
-16. 結果レポート xlsx 出力
-17. 結果レポート再読込（8 行）
-18. 5 フォームの `FORM LOAD`
+13. Shift-JIS 出力の読み戻し
+14. 不完全な振替結果の拒否
+15. 振替結果取込（8 件反映）
+16. 集計（振替済 6 / 28,552、不能 2 / 80,000）
+17. 結果レポート xlsx 出力
+18. 結果レポート再読込（8 行）
+20. 5 フォームの `FORM LOAD`
 
 実行:
 
 ```bash
 ./scripts/run_tests.sh
-# => 18 passed, 0 failed
+# => 20 passed, 0 failed
 ```
 
-## 8. 画面検証
+## 9. 画面検証
 
 - `screencapture -x` + `swift` の `CGEvent` クリックで、実際のボタン・行選択・
   検索・フィルタ・基本情報の保存まで確認した。
@@ -106,7 +118,7 @@ FileMaker 19 サンプルを 4D 21.2 LTS（build 21.100695）へ移植した際�
 - KPI カードの金額サブラベルは 12–13px と小さく、OCR では欠落しやすい。
   ピクセル値（`PIL` の最小輝度）で描画を確認した。
 
-## 9. 今後の改善候補
+## 10. 今後の改善候補
 
 - `Bill.amount` を 64bit（Real）にし、全銀 10 桁の上限まで扱う。
 - 結果取込時に `ResultBatch.status` を「処理済」に更新する

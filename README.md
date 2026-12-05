@@ -55,16 +55,16 @@ export the result.
 ./scripts/run_tests.sh
 ```
 
-`tool4d` をヘッドレスで起動し、`Data/` を作り直して 18 項目の受け入れテストを
+`tool4d` をヘッドレスで起動し、`Data/` を作り直して 20 項目の受け入れテストを
 実行します。結果は `/tmp/fmp_ba_acceptance.json` に出力されます。
 
 ```text
-18 passed, 0 failed
+20 passed, 0 failed
 ```
 
 テスト内容: シード件数、基本情報、Zengin 請求依頼の生成（長さ・件数・金額）、
 120 バイト固定長、ラウンドトリップ、xlsx 取込、請求データ upsert、請求依頼
-作成／出力、振替結果取込、集計、結果レポート出力と再読込、4 フォームのロード。
+作成／出力、振替結果取込、集計、結果レポート出力と再読込、4 フォームのロード、Shift-JIS 出力の読み戻し、UTF-8 結果ファイルの読み戻し。
 
 > テストは `Data/` を削除する破壊的テストです。
 
@@ -98,6 +98,8 @@ tools/4dfmp12/                 FileMaker バイナリ調査用（fmp2json / fmp2
 
 1 レコード 120 バイト、ヘッダー（`1`）＋データ（`2`）×件数＋トレーラー（`8`）
 ＋エンド（`9`）。請求依頼ファイルは最後に空行を 1 行追加します。
+文字コードは **Shift-JIS（CP932）**、1 レコード 120 バイトです。取込は
+UTF-8 / Shift-JIS を自動判定します。
 項目のオフセットと、元サンプル固有の 20 バイト顧客番号については
 [Documentation/zengin-format.md](Documentation/zengin-format.md) を参照してください。
 

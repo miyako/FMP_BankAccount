@@ -331,7 +331,9 @@ Function exportText($batchID : Integer; $path : Text) : Object
 	End if
 	var $file : 4D.File
 	$file:=File($path)
-	$file.setText($batch.textData)
+	var $blob : Blob
+	$blob:=Zengin_Encode($batch.textData)
+	$file.setContent($blob)
 	var $fullName : Text
 	$fullName:=$file.name+$file.extension
 	$batch.fileName:=$fullName
@@ -454,6 +456,9 @@ Function resultHistory() : Collection
 		$rows.push({ID: $b.ID; importedAt: This.dateTime($b.importedDate; $b.importedTime); debitDate: This.debitLabel($b.debitDate); totalCount: $b.totalCount; totalAmount: $b.totalAmount; appliedCount: $b.appliedCount; fileName: This.text($b.fileName); status: This.text($b.status)})
 	End for each
 	return $rows
+
+Function readResultText($file : 4D.File) : Text
+	return Zengin_ReadText($file)
 
 Function resultCodes() : Collection
 	var $rows : Collection

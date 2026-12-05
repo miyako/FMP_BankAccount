@@ -120,7 +120,8 @@ def build_main():
     objs["billList"] = {
         "type": "listbox", "left": 24, "top": 276, "width": 1080, "height": 540,
         "listboxType": "collection", "dataSource": "Form.bills",
-        "currentItemSource": "Form.selected", "currentItemPositionSource": "Form.selectedPos",
+        "currentItemSource": "Form.selected",
+        "currentItemPositionSource": "Form.selectedPos", "currentItemPositionSource": "Form.selectedPos",
         "rowHeight": "30px", "verticalAlign": "middle", "resizingMode": "legacy", "selectionMode": "single", "enterable": True,
         "borderStyle": "none", "fill": "#FFFFFF", "stroke": "#111827", "fontSize": 12,
         "headerHeight": 32, "scrollbarHorizontal": "hidden",
@@ -251,6 +252,7 @@ def build_history():
         "borderStyle": "none", "fill": "#FFFFFF", "stroke": "#111827", "fontSize": 12,
         "headerHeight": 32, "scrollbarHorizontal": "hidden",
         "currentItemSource": "Form.selected",
+        "currentItemPositionSource": "Form.selectedPos",
         "columns": columns,
     }
     objs["btnConverted"] = button("btnConverted", "変換データ", 760, 584, 120, 32, method="ObjectMethods/converted.4dm")

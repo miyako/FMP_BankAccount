@@ -103,6 +103,7 @@
 					"headerHeight": 32,
 					"scrollbarHorizontal": "hidden",
 					"currentItemSource": "Form.selected",
+					"currentItemPositionSource": "Form.selectedPos",
 					"columns": [
 						{
 							"name": "h_batchNo",
